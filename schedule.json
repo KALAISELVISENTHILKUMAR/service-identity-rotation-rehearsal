@@ -1,0 +1,36 @@
+{
+  "start":"2026-12-09T10:00:00Z",
+  "end":"2026-12-09T11:00:00Z",
+  "graph":{
+    "web-client":["trust-bundle"],
+    "worker-client":["trust-bundle","metrics-anchor"],
+    "trust-bundle":["previous-anchor","next-anchor","metrics-anchor"],
+    "previous-anchor":[],
+    "next-anchor":[],
+    "metrics-anchor":[]
+  },
+  "services":{
+    "checkout":{
+      "initial":["identity-old"],
+      "identities":{
+        "identity-old":{"anchor":"previous-anchor","cutoff":"2026-12-09T10:30:00Z"},
+        "identity-new":{"anchor":"next-anchor","cutoff":"2026-12-09T12:00:00Z"}
+      }
+    },
+    "metrics":{
+      "initial":["metrics-stable"],
+      "identities":{"metrics-stable":{"anchor":"metrics-anchor","cutoff":"2026-12-09T12:00:00Z"}}
+    }
+  },
+  "clients":{
+    "web":{"node":"web-client","requires":["checkout"]},
+    "worker":{"node":"worker-client","requires":["checkout","metrics"]}
+  },
+  "planned":[
+    {"at":"2026-12-09T10:10:00Z","action":"activate","service":"checkout","identity":"identity-new"},
+    {"at":"2026-12-09T10:20:00Z","action":"retire","service":"checkout","identity":"identity-old"}
+  ],
+  "emergency":[
+    {"at":"2026-12-09T10:05:00Z","action":"revoke","service":"checkout","identity":"identity-old"}
+  ]
+}
